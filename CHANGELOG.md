@@ -5,6 +5,16 @@ All notable user-facing changes to Kapow. The format follows
 `versionName` in `app/build.gradle.kts` and the `v*` git tags. The Play
 "What's new" text lives in `fastlane/metadata/android/*/changelogs/`.
 
+## [1.1.2] - 2026-09-18
+
+### Fixed
+- "Report a visual glitch" in vertical scroll attached the right page number
+  but of the comic you opened, not of the issue the strip had run on into, so
+  the report showed a completely different page. It now reports the page on
+  screen, and "Share this page" names that issue too.
+- Kapow now supports devices with 16 KB memory pages, which Google Play
+  requires: the ONNX Runtime JNI library was the last one aligned to 4 KB.
+
 ## [1.1.1] - 2026-09-12
 
 ### Fixed

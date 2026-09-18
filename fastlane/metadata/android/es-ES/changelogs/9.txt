@@ -1,0 +1,8 @@
+¡Primera versión de Kapow!
+• Lee tus cómics CBZ, CBR, CB7, CBT y PDF. Sin cuentas, sin anuncios, sin recoger datos
+• Viñeta a viñeta: cada toque te lleva a la siguiente viñeta
+• Bocadillos más grandes para leer la letra pequeña sin hacer zoom
+• Modo cómic, manga o scroll vertical que sigue la serie
+• Lectura automática a los segundos por página que elijas
+• Biblioteca por series, listas de lectura, búsqueda y estadísticas
+• Fondo negro OLED, grafito o papel
