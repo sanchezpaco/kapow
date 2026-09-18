@@ -256,10 +256,12 @@ fun ReaderScreen(
     var activeLoader by remember { mutableStateOf<PageLoader?>(null) }
     var activePageCount by remember { mutableIntStateOf(0) }
     val readingPageCount = if (state.verticalScroll && activePageCount > 0) activePageCount else state.pageCount
+    val readingComic = if (state.verticalScroll) activeComic else comic
+    val readingLoader = activeLoader.takeIf { state.verticalScroll } ?: viewModel.pageLoader
 
-    LaunchedEffect(state.position.pageIndex, readingPageCount, activeComic) {
+    LaunchedEffect(state.position.pageIndex, readingPageCount, readingComic) {
         if (readingPageCount > 0) {
-            onPageChanged(activeComic?.id, state.position.pageIndex, readingPageCount, state.autoplay.on)
+            onPageChanged(readingComic?.id, state.position.pageIndex, readingPageCount, state.autoplay.on)
         }
     }
 
@@ -267,7 +269,10 @@ fun ReaderScreen(
     var glitchDialogOpen by remember { mutableStateOf(false) }
     if (glitchDialogOpen) {
         GlitchReportDialog(
-            onConfirm = { glitchDialogOpen = false; viewModel.reportGlitch(posture) },
+            onConfirm = {
+                glitchDialogOpen = false
+                readingLoader?.let { viewModel.reportGlitch(it, readingComic, posture) }
+            },
             onDismiss = { glitchDialogOpen = false },
         )
     }
@@ -288,7 +293,7 @@ fun ReaderScreen(
 
     val mode = ReaderViewMode.of(state.guided, state.verticalScroll)
     val atLastPage = readingPageCount > 0 && state.position.pageIndex >= readingPageCount - 1
-    val nextIssue = activeComic?.let(nextInSeries)
+    val nextIssue = readingComic?.let(nextInSeries)
     var atEnd by remember { mutableStateOf(false) }
     LaunchedEffect(atLastPage) { if (!atLastPage) atEnd = false }
 
@@ -440,7 +445,7 @@ fun ReaderScreen(
             onCyclePageLook = viewModel::cyclePageLook,
             onCycleReadingType = viewModel::cycleReadingType,
             onToggleSplitWidePages = viewModel::toggleSplitWidePages,
-            onSharePage = { (activeLoader ?: viewModel.pageLoader)?.let { viewModel.sharePage(it, posture, guidedStop) } },
+            onSharePage = { readingLoader?.let { viewModel.sharePage(it, readingComic, posture, guidedStop) } },
             onReportGlitch = { glitchDialogOpen = true },
             onClose = onClose,
             modifier = Modifier.align(Alignment.TopCenter),
@@ -450,7 +455,7 @@ fun ReaderScreen(
             visible = chromeVisible,
             currentPage = state.position.pageIndex,
             pageCount = readingPageCount,
-            scrubberLoader = if (state.guided) null else activeLoader ?: viewModel.pageLoader,
+            scrubberLoader = if (state.guided) null else readingLoader,
             onJumpToPage = viewModel::requestJump,
             guided = state.guided,
             guidedStop = guidedIndex,

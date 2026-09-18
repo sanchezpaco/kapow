@@ -476,11 +476,11 @@ class ReaderViewModel(
         reopenComic(mode)
     }
 
-    fun sharePage(loader: PageLoader, posture: ReadingPosture, panelView: Rect?) {
+    fun sharePage(loader: PageLoader, comic: StripComic?, posture: ReadingPosture, panelView: Rect?) {
         val current = _state.value
         viewModelScope.launch {
             val request = SharePageRequest(
-                title = comicTitle(),
+                title = comic?.title ?: comicTitle(),
                 pageIndex = current.position.pageIndex,
                 pages = sharedPages(
                     pageIndex = current.position.pageIndex,
@@ -502,13 +502,12 @@ class ReaderViewModel(
         return LibraryCatalog.title(comic.series, comic.issueNumber)
     }
 
-    fun reportGlitch(posture: ReadingPosture) {
-        val loader = pageLoader ?: return
+    fun reportGlitch(loader: PageLoader, comic: StripComic?, posture: ReadingPosture) {
         val current = _state.value
         val request = GlitchReportRequest(
-            comicUri = uri,
+            comicUri = comic?.uri ?: uri,
             pageIndex = current.position.pageIndex,
-            pageCount = current.pageCount,
+            pageCount = loader.pageCount,
             guided = current.guided,
             bubbleScale = current.bubbleScale.takeIf { current.bubblesEnlarged },
             posture = posture,
