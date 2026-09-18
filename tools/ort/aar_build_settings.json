@@ -11,6 +11,8 @@
         "--build_shared_lib",
         "--minimal_build",
         "--disable_rtti",
-        "--skip_tests"
+        "--skip_tests",
+        "--cmake_extra_defines",
+        "CMAKE_MODULE_LINKER_FLAGS=-Wl,-z,max-page-size=16384"
     ]
 }

@@ -35,8 +35,13 @@ archive hash in `cmake/deps.txt` (GitLab re-packs the zip, so the pinned sha1
 no longer matches), and runs `build_aar_package.py` with
 `tools/ort/aar_build_settings.json`: arm64-v8a only, minSdk 30, `--minimal_build
 --disable_rtti --enable_lto --build_java`, no NNAPI/XNNPACK (XNNPACK made no
-difference on these models), `MinSizeRel`. About 10 minutes on an M-series
-Mac. The JNI layer resolves `ai.onnxruntime.*` by name, so
+difference on these models), `MinSizeRel`, and `CMAKE_MODULE_LINKER_FLAGS=-Wl,-z,max-page-size=16384`.
+NDK r26 defaults to 4 KB pages; ORT 1.20 raises it only for shared libraries,
+but `libonnxruntime4j_jni.so` is a CMake module, so without that define it
+stays 4 KB-aligned and Play rejects the bundle for lacking 16 KB page support.
+Run it with `python3` 3.10–3.13 and a JDK 17 `JAVA_HOME` on the `PATH` (the
+system Python 3.9 has no onnxruntime 1.20 wheel and the system Java 8 fails
+`FindJava`). About 10 minutes on an M-series Mac. The JNI layer resolves `ai.onnxruntime.*` by name, so
 `app/proguard-rules.pro` keeps that package.
 
 When a model changes: re-run `make_ort_models.py` on the fp32 exports, and if
