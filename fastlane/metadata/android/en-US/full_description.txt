@@ -1,7 +1,7 @@
 Kapow reads the comics you already own: CBZ, CBR, CB7, CBT and PDF. No accounts, no ads.
 
 READ YOUR WAY
-• Guided View: panel by panel, each tap takes you to the next one. Detection runs on your phone.
+• Panel-by-panel reading: each tap takes you to the next one. Detection runs on your phone.
 • Bigger speech bubbles, so you can read small lettering without zooming.
 • Comic, manga (right to left) or vertical scroll, per comic.
 • Brighter, more contrast or paper for yellowed scans. Fit to screen or to width.
@@ -18,7 +18,7 @@ YOUR SHELF
 
 YOUR LOOK
 • Pure black (OLED), graphite or paper background, seven accent colours or your wallpaper colour on Android 12+, and five icons.
-• Per-comic settings: each title remembers how you read it.
+• Per-comic settings: each comic keeps its own reading direction, vertical scroll, bubble size, fit-to-width and page filter.
 • English and Spanish.
 
 Kapow collects no data. It only reads the files you point it to.

@@ -1,7 +1,7 @@
 Kapow lee los cómics que ya tienes: CBZ, CBR, CB7, CBT y PDF. Sin cuentas ni anuncios.
 
 LEE A TU MANERA
-• Guided View: viñeta a viñeta, cada toque te lleva a la siguiente. La detección se hace en el móvil.
+• Lectura viñeta a viñeta: cada toque te lleva a la siguiente. La detección se hace en el móvil.
 • Bocadillos más grandes, para leer la letra pequeña sin hacer zoom.
 • Cómic, manga (de derecha a izquierda) o scroll vertical, según el cómic.
 • Más claro, más contraste o papel para los escaneos amarillentos. Ajuste a pantalla o a lo ancho.
@@ -18,7 +18,7 @@ TU ESTANTERÍA
 
 A TU GUSTO
 • Fondo negro puro (OLED), grafito o papel, siete colores de acento o el del fondo de pantalla en Android 12+, y cinco iconos.
-• Ajustes por cómic: cada título recuerda cómo lo lees.
+• Ajustes por cómic: cada cómic guarda su sentido de lectura, el scroll vertical, el tamaño de los bocadillos, el ajuste a lo ancho y el filtro de página.
 • Español e inglés.
 
 Kapow no recopila datos. Solo lee los archivos que le indicas.

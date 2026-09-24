@@ -1,6 +1,6 @@
 First version of Kapow!
 • Reads your CBZ, CBR, CB7, CBT and PDF comics. No accounts, no ads, no data collected
-• Guided View: panel by panel, each tap takes you to the next one
+• Panel-by-panel reading: each tap takes you to the next one
 • Bigger speech bubbles, so you can read small lettering without zooming
 • Comic, manga or a vertical scroll that follows the series
 • Autoplay at the seconds per page you choose
