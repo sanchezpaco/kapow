@@ -13,3 +13,4 @@ captures/
 __pycache__/
 /eval/
 /tools/eval/venv/
+/fastlane/google-play-service-account.json
