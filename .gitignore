@@ -7,7 +7,8 @@
 .idea/
 .DS_Store
 captures/
-.claude/
+.claude/*
+!.claude/kanban.json
 /tools/training/work/
 /tools/training/venv/
 __pycache__/

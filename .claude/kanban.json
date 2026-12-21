@@ -1,0 +1,104 @@
+{
+  "phase": {
+    "title": "Subir el nivel de detección",
+    "goal": "Que viñetas y bocadillos fallen mucho menos en cómics de cualquier tipo, tras las reseñas de 2 estrellas que dicen que falla mucho"
+  },
+  "cards": [
+    {
+      "id": "gradient-caption-commit",
+      "title": "Commitear el arreglo de los cartuchos en degradado",
+      "owner": "Paco",
+      "column": "waiting",
+      "note": "Hecho y comprobado en el Fold, sin commitear en la rama fix/gradient-caption-body. Paco decide si se commitea ya.",
+      "updatedAt": "2026-12-21T19:00:00"
+    },
+    {
+      "id": "synthetic-bubbles",
+      "title": "Generador de bocadillos sintéticos para test y entrenamiento",
+      "owner": "Paco",
+      "column": "waiting",
+      "note": "Idea de Paco, plan propuesto (generador, muestra de 200 páginas, test del agrandado, modelo con silueta). Falta su visto bueno para empezar.",
+      "updatedAt": "2026-12-21T19:00:00"
+    },
+    {
+      "id": "report-endpoint",
+      "title": "Endpoint para subir reportes de fallo visual sin correo",
+      "owner": "Paco",
+      "column": "waiting",
+      "note": "Servidor revisado, nada desplegado. Falta que Paco elija el nombre de host y acepte el cambio de política de privacidad y ficha de Play.",
+      "updatedAt": "2026-12-21T19:00:00"
+    },
+    {
+      "id": "reviews-evidence",
+      "title": "Saber qué falla a los que ponen 2 estrellas",
+      "owner": "Paco",
+      "column": "waiting",
+      "note": "Se le pide el texto de las reseñas y permiso para buscar en su correo los reportes de fallo visual recibidos.",
+      "updatedAt": "2026-12-21T19:00:00"
+    },
+    {
+      "id": "unseen-series-review",
+      "title": "Revisar las 11 series nuevas que quedan del banco del Fold",
+      "owner": "Paco",
+      "column": "waiting",
+      "note": "3 de 14 revisadas. Cada serie cuesta unos 100k tokens de revisión; Paco decide si se lanzan.",
+      "updatedAt": "2026-12-21T19:00:00"
+    },
+    {
+      "id": "panel-model",
+      "title": "Mejorar el modelo de viñetas, el punto más flojo",
+      "owner": "director",
+      "column": "todo",
+      "note": "La app solo acierta todas las viñetas en 113 de 193 páginas. No hay teacher bueno (el probado da F1 0,73 frente a 0,89 actual).",
+      "updatedAt": "2026-12-21T19:00:00"
+    },
+    {
+      "id": "bubble-render-defects",
+      "title": "Fallos de agrandado: copias rectangulares, restos entre bocadillos encadenados, texto sin globo",
+      "owner": "director",
+      "column": "todo",
+      "note": "Las cajas salen bien; lo que falla es el contorno y el dibujo. Vistos en 4 de cada 12 páginas de las series revisadas.",
+      "updatedAt": "2026-12-21T19:00:00"
+    },
+    {
+      "id": "bubble-v6b",
+      "title": "Reentrenar bocadillos (v6b) revisando antes las 493 páginas dudosas",
+      "owner": "director",
+      "column": "paused",
+      "note": "v6 sin revisar no mejora a v5 (0,971 frente a 0,973) y no se ha metido en la app. Pesos guardados; revisar cuesta unos 2 M de tokens.",
+      "updatedAt": "2026-12-21T19:00:00"
+    },
+    {
+      "id": "kanban-rule-commit",
+      "title": "Tablero y su regla en CLAUDE.md commiteados en main",
+      "owner": "director",
+      "column": "done",
+      "note": "Commit propio en main, sin push. El push espera a que Paco lo pida.",
+      "updatedAt": "2026-12-21T19:30:00"
+    },
+    {
+      "id": "gradient-caption-fix",
+      "title": "Cartuchos en degradado ya no pierden las últimas líneas",
+      "owner": "director",
+      "column": "done",
+      "note": "Comprobado en el Fold con Runaways 1, páginas 4, 7 y 9; 493 tests pasan.",
+      "updatedAt": "2026-12-08T01:30:00"
+    },
+    {
+      "id": "bubble-v6-training",
+      "title": "Entrenar bocadillos v6 con los 128 números nuevos",
+      "owner": "director",
+      "column": "done",
+      "note": "30 épocas en 4,2 h. Gana en manga y rótulos estilizados, pierde por falsos positivos en créditos y portadas. No se usa.",
+      "updatedAt": "2026-12-08T05:30:00"
+    },
+    {
+      "id": "fold-benchmark",
+      "title": "Banco de pruebas con 14 series no vistas copiadas del Fold",
+      "owner": "director",
+      "column": "done",
+      "note": "168 páginas, 3 series revisadas a fondo. Diagnóstico: viñetas flojas, cajas de bocadillos bien, agrandado con fallos.",
+      "updatedAt": "2026-12-07T20:00:00"
+    }
+  ]
+}

@@ -63,3 +63,17 @@ These are hard rules. Do not relax them without being asked.
 - When adding a user-facing string, add it to **both** `values/strings.xml` and
   `values-es/strings.xml` in the same change.
 - Update the relevant file in `docs/` when you change how something works.
+
+## Work board
+
+The state of the work lives in `.claude/kanban.json`, the one tracked file
+under `.claude/`: `{"phase": {"title", "goal"}, "cards": [{"id", "title",
+"owner", "column", "note", "updatedAt"}]}`.
+
+- Columns: `todo`, `doing`, `waiting`, `paused`, `done`. `doing` holds only
+  what is being worked on right now; `waiting` holds what needs the
+  maintainer, with what is asked of them in the note.
+- Titles up to 140 characters, a one-line note up to 200, `updatedAt` as
+  `2026-12-21T19:00:00`.
+- Move the card whenever the state of a piece of work changes.
+- Never put an address, key or secret in a card.
