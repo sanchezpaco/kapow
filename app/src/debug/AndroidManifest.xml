@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <permission
+        android:name="${applicationId}.library.READ"
+        android:protectionLevel="signature" />
+
+    <application>
+        <provider
+            android:name="com.comicify.companion.LibraryProvider"
+            android:authorities="${applicationId}.library"
+            android:exported="true"
+            android:permission="${applicationId}.library.READ" />
+    </application>
+
+</manifest>

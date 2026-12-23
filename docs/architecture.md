@@ -60,6 +60,7 @@ User gesture ──▶ ViewModel event ──▶ Use case ──▶ Repository/d
 - **Posture is state, not a branch everywhere.** The current foldable posture is
   observed once and folded into `UiState`; the reader picks a rendering strategy
   from it. See `foldable.md`.
+- **Companion door, debug builds only** (`app/src/debug`): a read-only `ContentProvider` (`<applicationId>.library`) gives a companion app signed with the same key the library as rows of JSON and the covers. Its permission is `signature`, writes throw, and neither file locations nor pages are exposed. Release builds do not contain it. `MainActivity` opens a comic of the library at its saved page when started with the `comic_id` extra.
 
 ## Testing
 

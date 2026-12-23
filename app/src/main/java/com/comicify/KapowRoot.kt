@@ -72,7 +72,7 @@ private sealed interface Screen {
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-fun KapowRoot(initialUri: Uri? = null) {
+fun KapowRoot(initialUri: Uri? = null, initialComicId: Long? = null) {
     val viewModel: LibraryViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onForeground() }
@@ -84,6 +84,12 @@ fun KapowRoot(initialUri: Uri? = null) {
     InAppReviewPrompt(review)
     var open by remember {
         mutableStateOf(initialUri?.let { OpenRequest(uri = it, comicId = null, initialPage = 0, ambient = null) })
+    }
+    var requestedComicId by remember { mutableStateOf(initialComicId) }
+    LaunchedEffect(state.allComics) {
+        val comic = state.allComics.firstOrNull { it.id == requestedComicId } ?: return@LaunchedEffect
+        requestedComicId = null
+        open = comic.toOpenRequest()
     }
     var settingsOf by remember { mutableStateOf<SettingsRequest?>(null) }
     var coverPickerOf by remember { mutableStateOf<Long?>(null) }

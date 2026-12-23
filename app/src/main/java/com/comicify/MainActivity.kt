@@ -27,13 +27,16 @@ import com.comicify.core.ui.theme.KapowTheme
 import com.comicify.core.ui.theme.ThemeChoice
 import dagger.hilt.android.AndroidEntryPoint
 
+private const val EXTRA_COMIC_ID = "comic_id"
+
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         val initialUri = resolveViewIntentUri()
-        val animateColdStart = ColdStartSplash.claim(this) && initialUri == null
+        val initialComicId = intent.getStringExtra(EXTRA_COMIC_ID)?.toLongOrNull()
+        val animateColdStart = ColdStartSplash.claim(this) && initialUri == null && initialComicId == null
         val preferences = ReaderPreferencesRepository(applicationContext)
         setContent {
             val theme by preferences.theme.collectAsStateWithLifecycle(ThemeChoice.Default)
@@ -41,7 +44,7 @@ class MainActivity : ComponentActivity() {
             var splashPlaying by remember { mutableStateOf(animateColdStart) }
             KapowTheme(choice = theme) {
                 Box {
-                    KapowRoot(initialUri = initialUri)
+                    KapowRoot(initialUri = initialUri, initialComicId = initialComicId)
                     if (splashPlaying) SplashOverlay(onFinished = { splashPlaying = false })
                 }
             }
